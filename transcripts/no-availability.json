@@ -1,0 +1,89 @@
+{
+  "scenario": "no-availability",
+  "description": "Plumbing request → no slots available → no fallback → escalated to human",
+  "input": "I need a plumber tomorrow morning",
+  "steps": [
+    {
+      "step": 1,
+      "action": "classify → unavailable → escalate",
+      "request": {
+        "id": "7f2fcc38-04d7-4c36-8d92-312be0eb1be0",
+        "request_id": "fffb58c3-ed75-448a-b9c2-7850d3e13bfe",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "I need a plumber tomorrow morning"
+          }
+        },
+        "context_digest": {
+          "original_request": "I need a plumber tomorrow morning",
+          "classification": null,
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "intake"
+        },
+        "timestamp": "2026-04-08T05:47:46.657Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "fffb58c3-ed75-448a-b9c2-7850d3e13bfe",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "ticket_id": "ESC-97D57B78",
+          "message": "Your request has been escalated to a specialist. You will be contacted shortly."
+        },
+        "metadata": {
+          "processing_time_ms": 2
+        }
+      },
+      "state": "escalated"
+    }
+  ],
+  "final_state": "escalated",
+  "transitions": [
+    {
+      "from": "intake",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:46.658Z",
+      "detail": "Starting classification"
+    },
+    {
+      "from": "classifying",
+      "to": "routing",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:46.659Z",
+      "detail": "Classified as plumbing"
+    },
+    {
+      "from": "routing",
+      "to": "awaiting_availability",
+      "trigger": "check_availability",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:46.659Z",
+      "detail": "Checking availability with plumber-joe"
+    },
+    {
+      "from": "awaiting_availability",
+      "to": "escalating",
+      "trigger": "escalate",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:46.660Z",
+      "detail": "Escalating: no_available_agents"
+    },
+    {
+      "from": "escalating",
+      "to": "escalated",
+      "trigger": "escalate",
+      "agent": "human-escalation",
+      "timestamp": "2026-04-08T05:47:46.660Z",
+      "detail": "Escalation complete"
+    }
+  ]
+}

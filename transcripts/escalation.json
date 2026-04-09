@@ -1,0 +1,73 @@
+{
+  "scenario": "escalation",
+  "description": "Multi-trade emergency → low confidence → direct escalation to human",
+  "input": "I have water damage in my ceiling, mold smell, and the drywall is sagging",
+  "steps": [
+    {
+      "step": 1,
+      "action": "classify → escalate",
+      "request": {
+        "id": "f85b7cce-ec50-4de1-8a73-9e66d9bd168b",
+        "request_id": "904ebb49-254b-4196-b92f-4f47c6528343",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "I have water damage in my ceiling, mold smell, and the drywall is sagging"
+          }
+        },
+        "context_digest": {
+          "original_request": "I have water damage in my ceiling, mold smell, and the drywall is sagging",
+          "classification": null,
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "intake"
+        },
+        "timestamp": "2026-04-08T05:47:47.558Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "904ebb49-254b-4196-b92f-4f47c6528343",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "ticket_id": "ESC-79484C39",
+          "message": "Your request has been escalated to a specialist. You will be contacted shortly."
+        },
+        "metadata": {
+          "processing_time_ms": 1
+        }
+      },
+      "state": "escalated"
+    }
+  ],
+  "final_state": "escalated",
+  "transitions": [
+    {
+      "from": "intake",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:47.560Z",
+      "detail": "Starting classification"
+    },
+    {
+      "from": "classifying",
+      "to": "escalating",
+      "trigger": "escalate",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:47.560Z",
+      "detail": "Escalating: low_confidence"
+    },
+    {
+      "from": "escalating",
+      "to": "escalated",
+      "trigger": "escalate",
+      "agent": "human-escalation",
+      "timestamp": "2026-04-08T05:47:47.561Z",
+      "detail": "Escalation complete"
+    }
+  ]
+}

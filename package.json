@@ -1,0 +1,39 @@
+{
+  "name": "agent-marketplace",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsx src/api/server.ts",
+    "dev:ui": "cd ui && npm run dev",
+    "scenario:happy": "tsx scripts/scenarios/happy-path.ts",
+    "scenario:wrong-category": "tsx scripts/scenarios/wrong-category.ts",
+    "scenario:no-availability": "tsx scripts/scenarios/no-availability.ts",
+    "scenario:escalation": "tsx scripts/scenarios/escalation.ts",
+    "scenario:ambiguous": "tsx scripts/scenarios/ambiguous.ts",
+    "scenarios": "npm run scenario:happy && npm run scenario:wrong-category && npm run scenario:no-availability && npm run scenario:escalation && npm run scenario:ambiguous"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "better-sqlite3": "^11.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.1",
+    "express": "^4.21.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^7.2.0",
+    "@types/uuid": "^10.0.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

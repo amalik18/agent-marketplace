@@ -1,0 +1,182 @@
+{
+  "scenario": "happy-path",
+  "description": "Clear plumbing request → classified → available → booked",
+  "input": "My kitchen sink is leaking and water is pooling under the cabinet",
+  "steps": [
+    {
+      "step": 1,
+      "action": "classify",
+      "request": {
+        "id": "f9a69ba5-3815-4f04-af1d-0d2b9a397f96",
+        "request_id": "576e462e-6c4c-43b2-b993-b582b715bc75",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "My kitchen sink is leaking and water is pooling under the cabinet"
+          }
+        },
+        "context_digest": {
+          "original_request": "My kitchen sink is leaking and water is pooling under the cabinet",
+          "classification": null,
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "intake"
+        },
+        "timestamp": "2026-04-08T05:47:38.490Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "576e462e-6c4c-43b2-b993-b582b715bc75",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "available": true,
+          "slots": [
+            {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            {
+              "start": "2026-04-09T17:00:00.000Z",
+              "end": "2026-04-09T19:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            {
+              "start": "2026-04-11T14:00:00.000Z",
+              "end": "2026-04-11T16:00:00.000Z",
+              "technician": "Joe Smith"
+            }
+          ],
+          "estimated_cost_range": [
+            150,
+            400
+          ],
+          "technician": "Joe Smith"
+        },
+        "metadata": {
+          "processing_time_ms": 1
+        }
+      },
+      "state": "presenting_options"
+    },
+    {
+      "step": 2,
+      "action": "book",
+      "request": {
+        "id": "f9eadd69-01eb-47b8-9927-4e157f4e9bb7",
+        "request_id": "576e462e-6c4c-43b2-b993-b582b715bc75",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "book",
+        "payload": {
+          "intent": "book",
+          "data": {
+            "selected_slot": {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            "customer_contact": {
+              "name": "Jane Doe",
+              "phone": "555-1234"
+            },
+            "problem_summary": "My kitchen sink is leaking and water is pooling under the cabinet"
+          }
+        },
+        "context_digest": {
+          "original_request": "My kitchen sink is leaking and water is pooling under the cabinet",
+          "classification": {
+            "category": "plumbing",
+            "confidence": 0.95,
+            "subcategory": "pipe_leak",
+            "urgency": "urgent",
+            "ambiguity_flag": false
+          },
+          "agents_contacted": [
+            "plumber-joe"
+          ],
+          "decline_reasons": [],
+          "current_state": "presenting_options"
+        },
+        "timestamp": "2026-04-08T05:47:38.493Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "576e462e-6c4c-43b2-b993-b582b715bc75",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "confirmation_id": "BOOK-AB978245",
+          "technician": "Joe Smith",
+          "arrival_window": {
+            "start": "2026-04-09T13:00:00.000Z",
+            "end": "2026-04-09T15:00:00.000Z"
+          },
+          "estimated_cost_range": [
+            150,
+            400
+          ]
+        },
+        "metadata": {
+          "processing_time_ms": 2
+        }
+      },
+      "state": "booked"
+    }
+  ],
+  "final_state": "booked",
+  "transitions": [
+    {
+      "from": "intake",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:38.492Z",
+      "detail": "Starting classification"
+    },
+    {
+      "from": "classifying",
+      "to": "routing",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:38.492Z",
+      "detail": "Classified as plumbing"
+    },
+    {
+      "from": "routing",
+      "to": "awaiting_availability",
+      "trigger": "check_availability",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:38.492Z",
+      "detail": "Checking availability with plumber-joe"
+    },
+    {
+      "from": "awaiting_availability",
+      "to": "presenting_options",
+      "trigger": "check_availability",
+      "agent": "plumber-joe",
+      "timestamp": "2026-04-08T05:47:38.493Z",
+      "detail": "Availability received"
+    },
+    {
+      "from": "presenting_options",
+      "to": "booking",
+      "trigger": "book",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:38.494Z",
+      "detail": "Booking slot"
+    },
+    {
+      "from": "booking",
+      "to": "booked",
+      "trigger": "book",
+      "agent": "plumber-joe",
+      "timestamp": "2026-04-08T05:47:38.495Z",
+      "detail": "Booking confirmed"
+    }
+  ]
+}

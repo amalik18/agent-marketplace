@@ -1,0 +1,245 @@
+{
+  "scenario": "ambiguous",
+  "description": "Ambiguous request → clarification asked → customer clarifies → classified as plumbing → booked",
+  "input": "There's a weird smell near my water heater",
+  "steps": [
+    {
+      "step": 1,
+      "action": "classify → ambiguous → ask clarification",
+      "request": {
+        "id": "03a4e2a9-233c-4ac4-b3ab-04aaef7b7adb",
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "There's a weird smell near my water heater"
+          }
+        },
+        "context_digest": {
+          "original_request": "There's a weird smell near my water heater",
+          "classification": null,
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "intake"
+        },
+        "timestamp": "2026-04-08T05:47:48.514Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "category": "plumbing",
+          "confidence": 0.55,
+          "urgency": "urgent",
+          "ambiguity_flag": true
+        },
+        "metadata": {
+          "processing_time_ms": 1
+        }
+      },
+      "state": "confirming_classification"
+    },
+    {
+      "step": 2,
+      "action": "clarify → reclassify → availability",
+      "request": {
+        "id": "ecf7537e-100f-4e2f-8784-483fc8806c4d",
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "sulfur"
+          }
+        },
+        "context_digest": {
+          "original_request": "There's a weird smell near my water heater",
+          "classification": {
+            "category": "plumbing",
+            "confidence": 0.55,
+            "subcategory": "gas_line",
+            "urgency": "urgent",
+            "ambiguity_flag": true
+          },
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "classifying"
+        },
+        "timestamp": "2026-04-08T05:47:48.516Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "available": true,
+          "slots": [
+            {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            {
+              "start": "2026-04-09T17:00:00.000Z",
+              "end": "2026-04-09T19:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            {
+              "start": "2026-04-11T14:00:00.000Z",
+              "end": "2026-04-11T16:00:00.000Z",
+              "technician": "Joe Smith"
+            }
+          ],
+          "estimated_cost_range": [
+            150,
+            400
+          ],
+          "technician": "Joe Smith"
+        },
+        "metadata": {
+          "processing_time_ms": 1
+        }
+      },
+      "state": "presenting_options"
+    },
+    {
+      "step": 3,
+      "action": "book",
+      "request": {
+        "id": "4e0ea978-6f9e-43b2-8c7f-aaf6dc87ff43",
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "book",
+        "payload": {
+          "intent": "book",
+          "data": {
+            "selected_slot": {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Joe Smith"
+            },
+            "customer_contact": {
+              "name": "Mike Brown",
+              "phone": "555-9012"
+            },
+            "problem_summary": "There's a weird smell near my water heater"
+          }
+        },
+        "context_digest": {
+          "original_request": "There's a weird smell near my water heater",
+          "classification": {
+            "category": "plumbing",
+            "confidence": 0.9,
+            "subcategory": "gas_line",
+            "urgency": "urgent",
+            "ambiguity_flag": false
+          },
+          "agents_contacted": [
+            "plumber-joe"
+          ],
+          "decline_reasons": [],
+          "current_state": "presenting_options"
+        },
+        "timestamp": "2026-04-08T05:47:48.517Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "f5510d9a-9cc0-4950-8c31-eec60e04add3",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "confirmation_id": "BOOK-BE8B5452",
+          "technician": "Joe Smith",
+          "arrival_window": {
+            "start": "2026-04-09T13:00:00.000Z",
+            "end": "2026-04-09T15:00:00.000Z"
+          },
+          "estimated_cost_range": [
+            150,
+            400
+          ]
+        },
+        "metadata": {
+          "processing_time_ms": 0
+        }
+      },
+      "state": "booked"
+    }
+  ],
+  "final_state": "booked",
+  "transitions": [
+    {
+      "from": "intake",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.515Z",
+      "detail": "Starting classification"
+    },
+    {
+      "from": "classifying",
+      "to": "confirming_classification",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.516Z",
+      "detail": "Ambiguous: Could you describe the smell more specifically? Is it a gas/sulfur smell (like rotten eggs) or more of a burning/electrical smell?"
+    },
+    {
+      "from": "confirming_classification",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.516Z",
+      "detail": "Re-classifying after clarification"
+    },
+    {
+      "from": "classifying",
+      "to": "routing",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.516Z",
+      "detail": "Classified as plumbing"
+    },
+    {
+      "from": "routing",
+      "to": "awaiting_availability",
+      "trigger": "check_availability",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.516Z",
+      "detail": "Checking availability with plumber-joe"
+    },
+    {
+      "from": "awaiting_availability",
+      "to": "presenting_options",
+      "trigger": "check_availability",
+      "agent": "plumber-joe",
+      "timestamp": "2026-04-08T05:47:48.517Z",
+      "detail": "Availability received"
+    },
+    {
+      "from": "presenting_options",
+      "to": "booking",
+      "trigger": "book",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:48.517Z",
+      "detail": "Booking slot"
+    },
+    {
+      "from": "booking",
+      "to": "booked",
+      "trigger": "book",
+      "agent": "plumber-joe",
+      "timestamp": "2026-04-08T05:47:48.517Z",
+      "detail": "Booking confirmed"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "scenario": "wrong-category",
+  "description": "Initially classified as electrical → agent declines → reclassified as HVAC → booked",
+  "input": "My lights keep flickering when the AC turns on",
+  "steps": [
+    {
+      "step": 1,
+      "action": "classify → decline → reclassify → availability",
+      "request": {
+        "id": "41983754-6727-4992-9f9a-144e7b1be9bf",
+        "request_id": "907db333-3b22-4806-96d4-505433a1e452",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "classify",
+        "payload": {
+          "intent": "classify",
+          "data": {
+            "raw_input": "My lights keep flickering when the AC turns on"
+          }
+        },
+        "context_digest": {
+          "original_request": "My lights keep flickering when the AC turns on",
+          "classification": null,
+          "agents_contacted": [],
+          "decline_reasons": [],
+          "current_state": "intake"
+        },
+        "timestamp": "2026-04-08T05:47:42.382Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "907db333-3b22-4806-96d4-505433a1e452",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "available": true,
+          "slots": [
+            {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Alice Chen"
+            },
+            {
+              "start": "2026-04-09T17:00:00.000Z",
+              "end": "2026-04-09T19:00:00.000Z",
+              "technician": "Alice Chen"
+            },
+            {
+              "start": "2026-04-11T14:00:00.000Z",
+              "end": "2026-04-11T16:00:00.000Z",
+              "technician": "Alice Chen"
+            }
+          ],
+          "estimated_cost_range": [
+            200,
+            600
+          ],
+          "technician": "Alice Chen"
+        },
+        "metadata": {
+          "processing_time_ms": 2
+        }
+      },
+      "state": "presenting_options"
+    },
+    {
+      "step": 2,
+      "action": "book",
+      "request": {
+        "id": "49c2e336-f64b-4953-87aa-ea770ff912ba",
+        "request_id": "907db333-3b22-4806-96d4-505433a1e452",
+        "source": "customer",
+        "target": "coordinator",
+        "intent": "book",
+        "payload": {
+          "intent": "book",
+          "data": {
+            "selected_slot": {
+              "start": "2026-04-09T13:00:00.000Z",
+              "end": "2026-04-09T15:00:00.000Z",
+              "technician": "Alice Chen"
+            },
+            "customer_contact": {
+              "name": "John Smith",
+              "phone": "555-5678"
+            },
+            "problem_summary": "My lights keep flickering when the AC turns on"
+          }
+        },
+        "context_digest": {
+          "original_request": "My lights keep flickering when the AC turns on",
+          "classification": {
+            "category": "hvac",
+            "confidence": 0.85,
+            "subcategory": "electrical_interaction",
+            "urgency": "routine",
+            "ambiguity_flag": false
+          },
+          "agents_contacted": [
+            "electrician-bob",
+            "hvac-alice"
+          ],
+          "decline_reasons": [
+            {
+              "agent_id": "electrician-bob",
+              "reason": "not_my_category",
+              "detail": "Flickering lights with AC interaction is an HVAC issue, not electrical"
+            }
+          ],
+          "current_state": "presenting_options"
+        },
+        "timestamp": "2026-04-08T05:47:42.385Z",
+        "attempt": 1
+      },
+      "response": {
+        "request_id": "907db333-3b22-4806-96d4-505433a1e452",
+        "source": "coordinator",
+        "status": "success",
+        "payload": {
+          "confirmation_id": "BOOK-88AB869F",
+          "technician": "Alice Chen",
+          "arrival_window": {
+            "start": "2026-04-09T13:00:00.000Z",
+            "end": "2026-04-09T15:00:00.000Z"
+          },
+          "estimated_cost_range": [
+            200,
+            600
+          ]
+        },
+        "metadata": {
+          "processing_time_ms": 0
+        }
+      },
+      "state": "booked"
+    }
+  ],
+  "final_state": "booked",
+  "transitions": [
+    {
+      "from": "intake",
+      "to": "classifying",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.383Z",
+      "detail": "Starting classification"
+    },
+    {
+      "from": "classifying",
+      "to": "routing",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.384Z",
+      "detail": "Classified as electrical"
+    },
+    {
+      "from": "routing",
+      "to": "awaiting_availability",
+      "trigger": "check_availability",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.384Z",
+      "detail": "Checking availability with electrician-bob"
+    },
+    {
+      "from": "awaiting_availability",
+      "to": "reclassifying",
+      "trigger": "decline",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.384Z",
+      "detail": "Reclassifying after decline"
+    },
+    {
+      "from": "reclassifying",
+      "to": "routing",
+      "trigger": "classify",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.384Z",
+      "detail": "Reclassified as hvac"
+    },
+    {
+      "from": "routing",
+      "to": "awaiting_availability",
+      "trigger": "check_availability",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.384Z",
+      "detail": "Checking availability with hvac-alice"
+    },
+    {
+      "from": "awaiting_availability",
+      "to": "presenting_options",
+      "trigger": "check_availability",
+      "agent": "hvac-alice",
+      "timestamp": "2026-04-08T05:47:42.385Z",
+      "detail": "Availability received"
+    },
+    {
+      "from": "presenting_options",
+      "to": "booking",
+      "trigger": "book",
+      "agent": "coordinator",
+      "timestamp": "2026-04-08T05:47:42.385Z",
+      "detail": "Booking slot"
+    },
+    {
+      "from": "booking",
+      "to": "booked",
+      "trigger": "book",
+      "agent": "hvac-alice",
+      "timestamp": "2026-04-08T05:47:42.385Z",
+      "detail": "Booking confirmed"
+    }
+  ]
+}
