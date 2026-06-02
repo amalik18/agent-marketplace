@@ -65,3 +65,5 @@ The system is built in 7 layers, each depending only on layers below it:
 - **Layer 4:** State machine with SQLite persistence
 - **Layer 5:** Coordinator (composes layers 1-4)
 - **Layer 6:** Express API + React UI
+
+AGE-65 app-auth verification (date 2026-06-02)
